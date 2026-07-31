@@ -1,0 +1,124 @@
+@import './tokens.css';
+@import './components.css';
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; padding: 0; height: 100%; }
+body {
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  color: var(--vd-text-body);
+  background: var(--vd-app-bg);
+  /* Tabular figures keep counts, %, IDs, and dates column-aligned and
+     prevent width jitter as values change (data-app best practice). */
+  font-variant-numeric: tabular-nums;
+}
+a { color: var(--vd-link); text-decoration: none; }
+a:hover { color: var(--vd-link-hover); }
+::selection { background: rgba(0,120,207,0.18); }
+button { font-family: inherit; }
+
+/* Skip link — keyboard users can jump straight to main content (WCAG). */
+.vd-skip-link {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 200;
+  background: var(--vd-primary);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 10px;
+  transition: top .15s ease;
+}
+.vd-skip-link:focus {
+  top: 12px;
+  color: #fff;
+  outline: 2px solid var(--vd-focus-ring);
+  outline-offset: 2px;
+}
+
+.vd-scroll { scrollbar-width: thin; scrollbar-color: #C4CDD6 transparent; }
+.vd-scroll::-webkit-scrollbar { width: 10px; height: 10px; }
+.vd-scroll::-webkit-scrollbar-thumb {
+  background: #CBD4DC;
+  border-radius: 8px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+@keyframes vdShimmer { 0% { background-position: -500px 0; } 100% { background-position: 500px 0; } }
+@keyframes vdDrawerIn { from { transform: translateX(24px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes vdFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes vdSpin { to { transform: rotate(360deg); } }
+@keyframes vdBar { from { width: 0; } to { width: 100%; } }
+@keyframes vdRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes vdPop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes vdMenuIn { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* Softer, more refined icon + line rendering across all inline SVGs. */
+svg { stroke-linecap: round; stroke-linejoin: round; }
+
+/* Icon color transitions smoothly with its container's state. */
+.vd-nav svg, .vd-btn svg, .vd-tab svg { transition: color .15s ease, transform .15s ease; }
+
+.vd-skel {
+  background: linear-gradient(90deg, var(--vd-skel-a) 25%, var(--vd-skel-b) 50%, var(--vd-skel-a) 75%);
+  background-size: 1000px 100%;
+  animation: vdShimmer 1.4s infinite linear;
+  border-radius: 8px;
+}
+
+/* Consistent, visible focus rings on every interactive control —
+   custom (.vd-*, role="button") and native (button/a/input/select). */
+.vd-nav:focus-visible,
+.vd-row:focus-visible,
+.vd-btn:focus-visible,
+.vd-tab:focus-visible,
+.vd-chip:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--vd-focus-ring);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+/* Text inputs/selects: soft ring that hugs the field. */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-offset: 0;
+  box-shadow: 0 0 0 3px rgba(0,120,207,0.18);
+  border-color: var(--vd-primary) !important;
+}
+
+.vd-row { transition: background .14s ease; }
+.vd-row:hover { background: #F4F8FC !important; }
+
+/* KPI / stat cards: gentle rise-in on mount + spring lift on hover. */
+.vd-kpi {
+  animation: vdRise .42s cubic-bezier(.22,1,.36,1) both;
+  transition: box-shadow .22s ease, transform .22s cubic-bezier(.22,1,.36,1) !important;
+}
+.vd-kpi:nth-child(2) { animation-delay: .05s; }
+.vd-kpi:nth-child(3) { animation-delay: .1s; }
+.vd-kpi:nth-child(4) { animation-delay: .15s; }
+.vd-kpi:hover { box-shadow: var(--vd-shadow-lift) !important; transform: translateY(-3px); }
+.vd-kpi:hover .vd-kpi-icon { transform: scale(1.06) rotate(-2deg); }
+.vd-kpi-icon { transition: transform .22s cubic-bezier(.22,1,.36,1); }
+
+/* Respect reduced-motion: neutralize spinners, bars, shimmer, drawer/fade
+   transitions and hover lifts for users who ask for less motion (WCAG). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .vd-kpi:hover { transform: none !important; }
+}

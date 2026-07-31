@@ -1,0 +1,511 @@
+/* ===== Buttons ===== */
+.vd-btn {
+  cursor: pointer;
+  transition: background .14s, border-color .14s, color .14s, box-shadow .18s ease, transform .12s cubic-bezier(.22,1,.36,1);
+}
+.vd-btn:disabled { cursor: not-allowed; opacity: .6; }
+/* Tactile press on any button (kept subtle; disabled buttons don't move). */
+.vd-btn:not(:disabled):active { transform: translateY(0) scale(.97); }
+
+.vd-btn-primary {
+  border: none;
+  /* Subtle top-lit tonal gradient — restrained, JPMC blue only. */
+  background: var(--vd-grad-primary-btn);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
+}
+.vd-btn-primary:hover { background: linear-gradient(180deg, #0A7ACF 0%, #005FA8 100%); }
+.vd-btn-primary:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,120,207,0.22), 0 10px 24px rgba(0,120,207,0.30); }
+
+.vd-btn-outline {
+  border: 1px solid var(--vd-border-input);
+  background: #fff;
+  color: #3A4553;
+  font-weight: 600;
+}
+.vd-btn-outline:hover { background: #F4F8FC; }
+.vd-btn-outline:not(:disabled):hover { transform: translateY(-1px); box-shadow: var(--vd-shadow-card); border-color: var(--vd-border-strong); }
+
+.vd-btn-ghost {
+  border: 1px solid transparent;
+  background: transparent;
+}
+.vd-btn-ghost:hover { background: #F4F8FC; border-color: var(--vd-border-header); }
+
+.vd-btn-icon {
+  border: 1px solid var(--vd-border-header);
+  background: #fff;
+  color: #4C5157;
+}
+.vd-btn-icon:hover { background: #F4F8FC; }
+.vd-btn-icon:not(:disabled):hover { transform: translateY(-1px); box-shadow: var(--vd-shadow-card); }
+
+/* ===== Sidebar nav ===== */
+.vd-nav {
+  background: transparent;
+  color: rgba(255,255,255,0.86);
+  font-weight: 500;
+  transition: background .16s ease, color .16s ease, transform .16s cubic-bezier(.22,1,.36,1), box-shadow .2s ease;
+}
+.vd-nav:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.vd-nav:not(.active):not(.static):hover { transform: translateX(3px); }
+.vd-nav.active {
+  background: #fff;
+  color: var(--vd-nav-active-text);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.10);
+  font-weight: 600;
+}
+.vd-nav.static { cursor: default; }
+.vd-nav.static:hover { background: rgba(255,255,255,0.12); color: #fff; transform: none; }
+
+/* ===== Table / list rows ===== */
+.vd-row { transition: background .12s; cursor: pointer; }
+.vd-row:hover { background: #F4F8FC !important; }
+
+.ai-source-card:hover { box-shadow: var(--vd-shadow-lift); }
+.ai-workspace-tile { transition: border-color .12s; }
+
+/* ===== Tabs ===== */
+.vd-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #8A94A6;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 13px 20px;
+  font-size: 14.5px;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color .16s ease, border-color .2s ease;
+}
+.vd-tab:hover:not(.active) { color: var(--vd-text-secondary); }
+.vd-tab.active { color: var(--vd-primary); border-bottom-color: var(--vd-primary); }
+
+/* ===== Toolbars & form controls =====
+   Shared primitives so every screen's filter/search row shares one height,
+   spacing, and baseline. Labeled controls (label stacked above) bottom-align
+   with unlabeled ones via the flex-end row. */
+.vd-toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+/* A stacked label + control (e.g. SCOPE / TIMELINE dropdowns). */
+.vd-field {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.vd-field-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--ai-text-muted);
+  padding-left: 2px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+/* Search / text field wrapper — fixed to the standard control height. */
+.vd-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--vd-control-h);
+  min-height: var(--vd-control-h);
+  padding: 0 13px;
+  border: 1px solid var(--ai-border-3);
+  border-radius: var(--vd-control-radius);
+  background: #fff;
+  transition: border-color .14s ease, box-shadow .16s ease;
+}
+/* The blue focus ring belongs to the whole bar, not the inner input. */
+.vd-search:focus-within {
+  border-color: var(--vd-primary);
+  box-shadow: 0 0 0 3px rgba(0, 120, 207, 0.18);
+}
+.vd-search input {
+  border: none;
+  background: transparent;
+  font-size: 13.5px;
+  line-height: 1;
+  color: var(--ai-text-body);
+  width: 100%;
+  height: 100%;
+}
+/* Suppress the input's own focus ring — the wrapper shows it instead. */
+.vd-search input:focus,
+.vd-search input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+/* Toolbar buttons: uniform height, vertical padding removed so they match. */
+.vd-btn-tb {
+  height: var(--vd-control-h);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px;
+  border-radius: var(--vd-control-radius);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.vd-btn-tb.icon-only { width: var(--vd-control-h); padding: 0; justify-content: center; }
+
+/* ===== Chips ===== */
+.vd-chip-remove {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Focus ===== */
+.vd-nav-item:focus-visible,
+.vd-row:focus-visible,
+.vd-btn:focus-visible,
+.vd-tab:focus-visible,
+.vd-chip-remove:focus-visible {
+  outline: 2px solid var(--vd-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   PREMIUM POLISH LAYER — reusable classes
+   Opt-in utilities that add subtle depth/tint/pattern on top of
+   the existing JPMC blue system. None of these change layout,
+   hue identity, or component structure.
+   ============================================================ */
+
+/* ---- Layered app background (anchored; content scrolls over it) ----
+   Base blue-gray + two faint radial highlights + a ~4% line grid.
+   The grid is baked into the SVG stroke opacity so it never competes
+   with text, tables, or charts. */
+.vd-app-shell {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M44 0H0V44' fill='none' stroke='%230A5E93' stroke-opacity='0.035' stroke-width='1'/%3E%3C/svg%3E"),
+    var(--vd-app-bg-layered);
+  background-attachment: fixed, fixed, fixed, fixed;
+}
+
+/* ---- Icon containers ----
+   Small rounded-square chip for an icon. Default is the brand gradient
+   with a top-lit bevel; tone variants swap the gradient. `--soft`
+   variants use a light tint with a colored (not white) glyph. */
+.vd-icon-box {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: #fff;
+  background: var(--vd-icon-brand);
+  box-shadow: var(--vd-inner-highlight-icon), 0 2px 6px rgba(20,45,80,0.12);
+  transition: transform .22s cubic-bezier(.22,1,.36,1);
+}
+.vd-icon-box.info { background: var(--vd-icon-info); }
+.vd-icon-box.healthy { background: var(--vd-icon-healthy); }
+.vd-icon-box.warning { background: var(--vd-icon-warning); }
+.vd-icon-box.critical { background: var(--vd-icon-critical); }
+.vd-icon-box.neutral { background: var(--vd-icon-neutral); }
+.vd-icon-box.soft { box-shadow: var(--vd-inner-highlight); color: var(--vd-iconsoft-info-fg); background: var(--vd-iconsoft-info-bg); }
+.vd-icon-box.soft.info { color: var(--vd-iconsoft-info-fg); background: var(--vd-iconsoft-info-bg); }
+.vd-icon-box.soft.healthy { color: var(--vd-iconsoft-healthy-fg); background: var(--vd-iconsoft-healthy-bg); }
+.vd-icon-box.soft.warning { color: var(--vd-iconsoft-warning-fg); background: var(--vd-iconsoft-warning-bg); }
+.vd-icon-box.soft.critical { color: var(--vd-iconsoft-critical-fg); background: var(--vd-iconsoft-critical-bg); }
+.vd-icon-box.soft.neutral { color: var(--vd-iconsoft-neutral-fg); background: var(--vd-iconsoft-neutral-bg); }
+
+/* ---- Tinted card surfaces (semantic tone) ---- */
+.vd-surface-info { background: var(--vd-tint-info-bg); border-color: var(--vd-tint-info-border); }
+.vd-surface-healthy { background: var(--vd-tint-healthy-bg); border-color: var(--vd-tint-healthy-border); }
+.vd-surface-warning { background: var(--vd-tint-warning-bg); border-color: var(--vd-tint-warning-border); }
+.vd-surface-critical { background: var(--vd-tint-critical-bg); border-color: var(--vd-tint-critical-border); }
+.vd-surface-neutral { background: var(--vd-tint-neutral-bg); border-color: var(--vd-tint-neutral-border); }
+
+.vd-kpi { position: relative; }
+
+/* ---- Featured / priority card ----
+   Richer JPMC blue gradient with a faint concentric-arc pattern and a
+   top-lit bevel. Text on it must be white / high-contrast. Use once
+   per page. */
+.vd-featured {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='320'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.09'%3E%3Ccircle cx='396' cy='40' r='70'/%3E%3Ccircle cx='396' cy='40' r='128'/%3E%3Ccircle cx='396' cy='40' r='190'/%3E%3Ccircle cx='396' cy='40' r='252'/%3E%3C/g%3E%3C/svg%3E") right top / auto no-repeat,
+    var(--vd-grad-brand);
+  box-shadow: var(--vd-shadow-featured);
+  border: 1px solid rgba(255,255,255,0.14);
+}
+.vd-featured::after {
+  /* soft top-left radial highlight for a lit-from-corner feel */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(520px 220px at 6% -20%, rgba(255,255,255,0.22), transparent 60%);
+  pointer-events: none;
+}
+.vd-featured > * { position: relative; z-index: 1; }
+
+/* ---- Decorative section backgrounds (very faint, light-blue) ----
+   For section headers / panels that want a whisper of pattern. Applied
+   to a container that has its own solid/tinted fill underneath. */
+.vd-deco-arcs {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260'%3E%3Cg fill='none' stroke='%230078CF' stroke-opacity='0.06'%3E%3Ccircle cx='372' cy='30' r='60'/%3E%3Ccircle cx='372' cy='30' r='112'/%3E%3Ccircle cx='372' cy='30' r='166'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right top;
+}
+.vd-deco-grid {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M36 0H0V36' fill='none' stroke='%230078CF' stroke-opacity='0.05' stroke-width='1'/%3E%3C/svg%3E");
+}
+.vd-deco-radial {
+  background-image: radial-gradient(460px 200px at 92% -30%, rgba(23,163,194,0.08), transparent 62%);
+}
+
+/* ---- Interactive card hover (opt-in) ---- */
+.vd-card-interactive {
+  transition: box-shadow .2s ease, transform .2s cubic-bezier(.22,1,.36,1), border-color .2s ease;
+}
+.vd-card-interactive:hover {
+  box-shadow: var(--vd-shadow-lift);
+  transform: translateY(-2px);
+  border-color: var(--vd-border-strong);
+}
+
+/* ---- Semantic status badge (label + optional dot/icon) ---- */
+.vd-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.vd-badge .vd-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: 0 0 auto; }
+.vd-badge.critical { color: var(--vd-red-text); background: var(--vd-red-bg); border-color: var(--vd-red-border); }
+.vd-badge.warning { color: var(--vd-orange-text); background: var(--vd-orange-bg); border-color: var(--vd-orange-border); }
+.vd-badge.healthy { color: var(--vd-green-text); background: var(--vd-green-bg); border-color: var(--vd-green-border); }
+.vd-badge.info { color: var(--vd-primary); background: var(--vd-insight-bg); border-color: var(--vd-insight-border); }
+.vd-badge.neutral { color: var(--vd-chip-text); background: var(--vd-chip-bg); border-color: var(--vd-border); }
+
+/* ---- Trend indicator (▲/▼ + value) for KPI cards ---- */
+.vd-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 7px 2px 5px;
+  border-radius: 999px;
+  line-height: 1;
+}
+.vd-trend.up { color: var(--vd-green-text); background: var(--vd-green-bg); }
+.vd-trend.down { color: var(--vd-red-text); background: var(--vd-red-bg); }
+.vd-trend.flat { color: var(--vd-text-muted); background: var(--vd-chip-bg); }
+
+/* ---- Chart tooltip ---- */
+.vd-chart-tip {
+  background: var(--vd-tooltip-bg);
+  color: var(--vd-tooltip-text);
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 12px;
+  line-height: 1.35;
+  box-shadow: 0 6px 20px rgba(9,34,49,0.36);
+  pointer-events: none;
+}
+.vd-chart-tip .vd-chart-tip-label { color: var(--vd-tooltip-muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .4px; }
+
+/* Reduced-motion: neutralize the opt-in hovers too. */
+@media (prefers-reduced-motion: reduce) {
+  .vd-card-interactive:hover { transform: none !important; }
+  .vd-icon-box { transition: none !important; }
+}
+
+/* ============================================================
+   LOGIN — split-screen sign-in experience
+   Built entirely on existing tokens (sidebar gradient, layered
+   app background, primary button, focus ring). Only layout,
+   responsive behavior, and the login-field styling live here.
+   ============================================================ */
+.vd-login {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M44 0H0V44' fill='none' stroke='%230A5E93' stroke-opacity='0.035' stroke-width='1'/%3E%3C/svg%3E"),
+    var(--vd-app-bg-layered);
+}
+
+/* Left branding panel — sidebar gradient + faint blueprint grid +
+   radial glows layered by the panel's own ::before/::after. */
+.vd-login-brand {
+  position: relative;
+  overflow: hidden;
+  flex: 1.05 1 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 48px 56px;
+  color: #fff;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M40 0H0V40' fill='none' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='1'/%3E%3C/svg%3E"),
+    var(--vd-sidebar-grad);
+}
+.vd-login-brand::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(680px 360px at 82% 8%, rgba(42,147,180,0.42), transparent 60%),
+    radial-gradient(560px 420px at -8% 92%, rgba(11,74,102,0.55), transparent 60%);
+  pointer-events: none;
+}
+.vd-login-brand > * { position: relative; z-index: 1; }
+
+/* Right form panel */
+.vd-login-main {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+}
+.vd-login-card {
+  width: 100%;
+  max-width: 400px;
+  animation: vdRise .5s cubic-bezier(.22,1,.36,1) both;
+}
+
+/* Feature cards on the branding panel — translucent glass tiles. */
+.vd-login-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 15px 16px;
+  border-radius: var(--vd-radius-lg);
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.13);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.10);
+  transition: background .18s ease, transform .18s cubic-bezier(.22,1,.36,1), border-color .18s ease;
+}
+.vd-login-feature:hover {
+  background: rgba(255,255,255,0.11);
+  border-color: rgba(255,255,255,0.22);
+  transform: translateX(3px);
+}
+.vd-login-feature-icon {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
+}
+
+/* Login form fields — matches the app's input styling; focus ring shows
+   on any focus (not only keyboard) since it's the primary task here. */
+.vd-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ai-text-body);
+  background: #fff;
+  border: 1px solid var(--vd-border-input);
+  border-radius: var(--vd-control-radius);
+  transition: border-color .15s ease, box-shadow .16s ease;
+}
+.vd-input::placeholder { color: var(--vd-text-faint); }
+.vd-input:hover { border-color: var(--vd-border-strong); }
+.vd-input:focus,
+.vd-input:focus-visible {
+  outline: none !important;
+  border-color: var(--vd-primary) !important;
+  box-shadow: 0 0 0 3px rgba(0,120,207,0.18) !important;
+}
+.vd-input.error {
+  border-color: var(--vd-red) !important;
+}
+.vd-input.error:focus,
+.vd-input.error:focus-visible {
+  border-color: var(--vd-red) !important;
+  box-shadow: 0 0 0 3px rgba(225,42,59,0.16) !important;
+}
+/* Password field has a trailing show/hide toggle. */
+.vd-input-wrap { position: relative; }
+.vd-input-wrap .vd-input { padding-right: 44px; }
+.vd-input-eye {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  color: var(--vd-text-faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color .14s ease, background .14s ease;
+}
+.vd-input-eye:hover { color: var(--vd-text-secondary); background: #F1F5F9; }
+
+.vd-login-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--vd-primary);
+  cursor: pointer;
+}
+
+/* Tablet — trim the branding panel so the form keeps room. */
+@media (max-width: 1180px) {
+  .vd-login-brand { flex: 0.8 1 0; padding: 40px 40px; }
+}
+/* Mobile — stack vertically with branding on top. */
+@media (max-width: 860px) {
+  .vd-login { flex-direction: column; }
+  .vd-login-brand {
+    flex: 0 0 auto;
+    gap: 28px;
+    padding: 32px 24px 34px;
+  }
+  .vd-login-main { flex: 1 1 auto; padding: 32px 20px 48px; }
+  .vd-login-card { max-width: 440px; }
+}
+@media (max-width: 480px) {
+  .vd-login-brand { padding: 26px 20px 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-login-feature:hover { transform: none; }
+  .vd-login-card { animation: none; }
+}
